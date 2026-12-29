@@ -251,7 +251,8 @@
         ${extra}
         <div class="m-legal">
           <a href="${a.legal.privacyUrl}">🔒 ${esc(a.title)} Privacy Policy</a>
-          <a href="${a.legal.termsUrl}">📄 ${esc(a.title)} Terms of Use</a>
+          <a href="${a.legal.termsUrl}">📄 ${esc(a.title)} Terms of Use</a>${a.legal.supportUrl ? `
+          <a href="${a.legal.supportUrl}">💬 ${esc(a.title)} Support</a>` : ''}
         </div>
       </div>`;
   }

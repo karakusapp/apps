@@ -118,6 +118,30 @@ export const apps = {
     userContent: false,
   },
 
+  'night-train': {
+    // Hand-written: a Unity game on iOS and Android with Google AdMob, Firebase and Google's consent tool.
+    // Keep in step with the game: Sdk/*.cs, Core/Telemetry.cs and the in-game "Privacy" window.
+    fragments: { privacy: 'night-train-privacy.html', terms: 'night-train-terms.html' },
+    updated: { privacy: 'December 29, 2026', terms: 'December 29, 2026' },
+    summary: [
+      'No account. Your save and the player name you type stay on your device.',
+      'The game shows ads from Google AdMob, which can use your advertising ID.',
+      'Google Firebase receives game steps and crash reports. You can turn this off in Settings. Where consent is required, and in Türkiye, it stays off until you agree.',
+    ],
+    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['privacy-tr.html', 'Türkçe']],
+    extra: [
+      { file: 'support.html', kind: 'Support', fragment: 'night-train-support.html', updated: 'December 29, 2026' },
+      {
+        file: 'privacy-tr.html', kind: 'Gizlilik Politikası', lang: 'tr', name: 'Gece Treni', tagline: 'Tren işletme oyunu', otherLabel: 'Privacy Policy (English)', fragment: 'night-train-privacy-tr.html', updated: '29 Aralık 2026',
+        summary: [
+          'Hesap yok. Oyun kaydın ve yazdığın oyuncu adı telefonunda kalır.',
+          'Oyun, Google AdMob reklamları gösterir; AdMob reklam kimliğini kullanabilir.',
+          "Oyun adımları ve hata raporları Google Firebase'e gider; Ayarlar'dan kapatabilirsin. Türkiye'de ve iznin gereken ülkelerde sen açana kadar kapalıdır.",
+        ],
+      },
+    ],
+  },
+
 };
 
 // Generic policies kept at the old URLs (app-privacy.html / app-terms.html) so links that

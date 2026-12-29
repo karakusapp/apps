@@ -33,6 +33,7 @@ function privacyBody(name, a) {
   n = 0;
   const kids = a.children === 'kids';
   const out = [];
+  if (a.exception) out.push(box(a.exception.title, a.exception.body));
   out.push(h2('Introduction'));
   out.push(`<p>This Privacy Policy explains how <strong>${name}</strong> (the “App”), developed by ${DEVELOPER.name} (“we”, “us”), collects, uses and protects information when you use the App. It applies only to ${name}. Each of our apps has its own policy.</p>`);
 
@@ -205,24 +206,35 @@ function withToc(body) {
   return { html, toc };
 }
 
-function page({ base, kind, name, tagline, emoji, accent, updated, body, summary, otherHref, otherLabel, canonical, appStoreId, isWebsite }) {
+// Page chrome. Every page is English unless an extra page sets `lang` (see `extra` in apps.mjs).
+const UI = {
+  en: { updated: 'Last updated', min: 'min read', glance: 'At a glance', toc: 'On this page', home: 'Home', all: 'All apps', also: 'Also for', get: 'Get the app', store: 'View on the App Store', ask: 'Questions?', top: 'Back to top', desc: (k, n) => `${k} for ${n}` },
+  tr: { updated: 'Son güncelleme:', min: 'dk okuma', glance: 'Kısaca', toc: 'Bu sayfada', home: 'Ana sayfa', all: 'Bütün uygulamalar', also: 'Diğer belge:', get: 'Uygulamayı indir', store: "App Store'da gör", ask: 'Sorun mu var?', top: 'Başa dön', desc: (k, n) => `${n}: ${k}` },
+};
+
+function page({ base, kind, name, tagline, emoji, accent, updated, body, summary, otherHref, otherLabel, canonical, appStoreId, isWebsite, tabs, lang = 'en' }) {
+  const t = UI[lang];
   const title = `${kind} — ${name}`;
   const { html, toc } = withToc(body);
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).length;
   const mins = Math.max(1, Math.round(words / 220));
-  const switcher = otherHref
+  const switcher = tabs
+    ? `<nav class="doc-switch" aria-label="Document">
+        ${tabs.map(([href, label]) => `<a href="${href}"${canonical.endsWith('/' + href) ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
+      </nav>`
+    : otherHref
     ? `<nav class="doc-switch" aria-label="Document">
         <a href="${kind === 'Privacy Policy' ? '#' : otherHref}" ${kind === 'Privacy Policy' ? 'aria-current="page"' : ''}>Privacy</a>
         <a href="${kind === 'Terms of Use' ? '#' : otherHref}" ${kind === 'Terms of Use' ? 'aria-current="page"' : ''}>Terms</a>
       </nav>`
     : '';
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(`${kind} for ${name}${tagline ? ' – ' + tagline : ''}.`)}">
+  <meta name="description" content="${esc(`${t.desc(kind, name)}${tagline ? ' – ' + tagline : ''}.`)}">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#08080c">
   <link rel="canonical" href="${SITE}/${canonical}">
@@ -240,21 +252,21 @@ function page({ base, kind, name, tagline, emoji, accent, updated, body, summary
   <header class="lnav">
     <a class="brand" href="${base}index.html"><span class="brand-dot"></span>Rıza Erdi Karakuş</a>
     ${switcher}
-    <a class="lnav-back" href="${base}index.html${isWebsite ? '' : '#legal'}">${isWebsite ? 'Home' : 'All apps'} <span aria-hidden="true">↗</span></a>
+    <a class="lnav-back" href="${base}index.html${isWebsite ? '' : '#legal'}">${isWebsite ? t.home : t.all} <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
     <section class="lhero">
       <div class="app-chip"><span class="app-chip-icon">${emoji}</span><span><strong>${esc(name)}</strong>${tagline ? `<small>${esc(tagline)}</small>` : ''}</span></div>
       <h1>${kind}</h1>
-      <p class="meta"><span>Last updated ${esc(updated)}</span><span>·</span><span>${mins} min read</span></p>
-      ${summary && summary.length ? `<div class="glance"><p class="glance-title">At a glance</p><ul>${summary.map((s) => `<li>${s}</li>`).join('')}</ul></div>` : ''}
+      <p class="meta"><span>${t.updated} ${esc(updated)}</span><span>·</span><span>${mins} ${t.min}</span></p>
+      ${summary && summary.length ? `<div class="glance"><p class="glance-title">${t.glance}</p><ul>${summary.map((s) => `<li>${s}</li>`).join('')}</ul></div>` : ''}
     </section>
 
     <div class="lwrap">
-      <aside class="toc" aria-label="On this page">
-        <p class="toc-title">On this page</p>
-        <ol>${toc.map((t) => `<li><a href="#${t.id}">${esc(t.label)}</a></li>`).join('')}</ol>
+      <aside class="toc" aria-label="${t.toc}">
+        <p class="toc-title">${t.toc}</p>
+        <ol>${toc.map((x) => `<li><a href="#${x.id}">${esc(x.label)}</a></li>`).join('')}</ol>
       </aside>
       <article class="doc">
 ${html}
@@ -262,15 +274,15 @@ ${html}
     </div>
 
     <section class="lcta">
-      ${otherHref ? `<a class="lcta-card" href="${otherHref}"><small>Also for ${esc(name)}</small><span>${otherLabel} →</span></a>` : ''}
-      ${appStoreId && /^\d+$/.test(appStoreId) ? `<a class="lcta-card" href="https://apps.apple.com/app/id${appStoreId}" target="_blank" rel="noopener"><small>Get the app</small><span>View on the App Store ↗</span></a>` : ''}
-      <a class="lcta-card" href="mailto:${DEVELOPER.email}?subject=${encodeURIComponent(name)}"><small>Questions?</small><span>${DEVELOPER.email}</span></a>
+      ${otherHref ? `<a class="lcta-card" href="${otherHref}"><small>${t.also} ${esc(name)}</small><span>${otherLabel} →</span></a>` : ''}
+      ${appStoreId && /^\d+$/.test(appStoreId) ? `<a class="lcta-card" href="https://apps.apple.com/app/id${appStoreId}" target="_blank" rel="noopener"><small>${t.get}</small><span>${t.store} ↗</span></a>` : ''}
+      <a class="lcta-card" href="mailto:${DEVELOPER.email}?subject=${encodeURIComponent(name)}"><small>${t.ask}</small><span>${DEVELOPER.email}</span></a>
     </section>
   </main>
 
   <footer class="lfoot">
     <span>© ${new Date().getFullYear()} ${DEVELOPER.name}</span>
-    <a href="#top" data-top>Back to top ↑</a>
+    <a href="#top" data-top>${t.top} ↑</a>
   </footer>
   <script src="${base}assets/js/legal.js" defer></script>
 </body>
@@ -285,11 +297,12 @@ for (const p of projects) {
   const a = apps[p.id];
   if (!a) { console.warn('  ! no legal data for', p.id); continue; }
   const dir = path.dirname(p.legal.privacyUrl);
-  const common = { base: '../', name: p.title, tagline: p.tagline, emoji: p.emoji, accent: p.accent, appStoreId: p.appStoreId };
+  const common = { base: '../', name: p.title, tagline: p.tagline, emoji: p.emoji, accent: p.accent, appStoreId: p.appStoreId, tabs: a.tabs };
   const privacy = a.fragments ? fragment(a.fragments.privacy) : privacyBody(p.title, a);
   const terms = a.fragments ? fragment(a.fragments.terms) : termsBody(p.title, a, 'privacy.html');
   write(p.legal.privacyUrl, page({ ...common, kind: 'Privacy Policy', updated: a.updated?.privacy || UPDATED, body: privacy, summary: a.summary, otherHref: 'terms.html', otherLabel: 'Terms of Use', canonical: p.legal.privacyUrl }));
   write(p.legal.termsUrl, page({ ...common, kind: 'Terms of Use', updated: a.updated?.terms || UPDATED, body: terms, otherHref: 'privacy.html', otherLabel: 'Privacy Policy', canonical: p.legal.termsUrl }));
+  for (const x of a.extra || []) write(`${dir}/${x.file}`, page({ ...common, otherHref: 'privacy.html', otherLabel: 'Privacy Policy', ...x, updated: x.updated || UPDATED, body: fragment(x.fragment), canonical: `${dir}/${x.file}` }));
   if (dir !== path.dirname(p.legal.termsUrl)) console.warn('  ! privacy and terms are in different folders for', p.id);
 }
 
@@ -307,6 +320,6 @@ write('project-template.html', `<!DOCTYPE html><html lang="en"><head><meta chars
 
 // Sitemap
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'terms.html', ...projects.flatMap((p) => [p.legal.privacyUrl, p.legal.termsUrl])];
+const urls = ['', 'terms.html', ...projects.flatMap((p) => [p.legal.privacyUrl, p.legal.termsUrl, ...(apps[p.id]?.extra || []).map((x) => `${path.dirname(p.legal.privacyUrl)}/${x.file}`)])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod><priority>${u ? '0.5' : '1.0'}</priority></url>`).join('\n')}\n</urlset>\n`);
 console.log('Done.');

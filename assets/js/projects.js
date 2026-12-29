@@ -101,5 +101,29 @@ window.PROJECTS = [
       "AI",
       "Audio"
     ]
+  },
+  {
+    "id": "night-train",
+    "title": "Night Train",
+    "tagline": "Train Tycoon Game",
+    "description": "Restore an old night train, welcome your passengers, hire a crew and travel from line to line.",
+    "accent": "#8B8CFF",
+    "emoji": "🚂",
+    "category": "Games",
+    "platform": "iOS & Android",
+    "filters": [
+      "fun"
+    ],
+    "image": "images/night-train.png",
+    "legal": {
+      "termsUrl": "night-train/terms.html",
+      "privacyUrl": "night-train/privacy.html",
+      "supportUrl": "night-train/support.html"
+    },
+    "featured": false,
+    "tech": [
+      "Unity",
+      "C#"
+    ]
   }
 ];

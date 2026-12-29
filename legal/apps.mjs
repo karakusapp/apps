@@ -81,7 +81,7 @@ export const apps = {
     summary: [
       'No account. Your measurements, photos and notes stay on your device.',
       'Location is used on your device while you measure, never sold or tracked by us.',
-      'The free Android version shows ads from Google AdMob; Pro has none.',
+      'The free version shows ads from Google AdMob; Pro has none.',
     ],
   },
 
@@ -148,6 +148,10 @@ export const apps = {
 // were already submitted to App Store Connect keep working.
 export const generic = {
   title: 'KarakusApp',
+  exception: {
+    title: 'Apps that show ads',
+    body: 'Night Train and the free version of Area Measure show ads from Google AdMob, so the “no advertising” statements on this page do not apply to them. Read their own policies instead: <a href="night-train/privacy.html">Night Train</a>, <a href="area-measure/privacy.html">Area Measure</a>.',
+  },
   summary: [
     'We collect only what an app needs to work.',
     'Photos you submit for AI features are deleted after processing.',

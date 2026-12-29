@@ -129,18 +129,9 @@ export const apps = {
       'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. You can turn this off in Settings. Where consent is required, and in Türkiye, it stays off until you agree.',
       'The App Store or Google Play takes payment for optional purchases. RevenueCat keeps the purchase record so we can deliver and restore what you buy.',
     ],
-    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['privacy-tr.html', 'Türkçe']],
+    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support']],
     extra: [
       { file: 'support.html', kind: 'Support', fragment: 'night-train-support.html', updated: 'December 29, 2026' },
-      {
-        file: 'privacy-tr.html', kind: 'Gizlilik Politikası', lang: 'tr', name: 'Gece Treni', tagline: 'Tren işletme oyunu', otherLabel: 'Privacy Policy (English)', fragment: 'night-train-privacy-tr.html', updated: '29 Aralık 2026',
-        summary: [
-          'Hesap yok. Oyun kaydın ve yazdığın oyuncu adı cihazında, iPhone ve iPad\'de 5. seviyeden sonra kendi iCloud\'unda da kalır.',
-          'Oyun, Google AdMob reklamları gösterir; AdMob reklam kimliğini kullanabilir.',
-          "Oyunda yaptıkların, örneğin dokunuşların ve ilerlemen, ve hata raporları Google Firebase'e gider; Ayarlar'dan kapatabilirsin. Türkiye'de ve iznin gereken ülkelerde sen açana kadar kapalıdır.",
-          "İsteğe bağlı satın almaların ödemesini App Store ya da Google Play alır. Aldıklarını teslim edip geri yükleyebilmek için satın alma kaydını RevenueCat tutar.",
-        ],
-      },
     ],
   },
 

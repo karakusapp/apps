@@ -126,12 +126,13 @@ export const apps = {
     summary: [
       'No account. Your save and the player name you type stay on your device and, from level 5 on iPhone and iPad, in your own iCloud.',
       'The game shows ads from Google AdMob, which can use your advertising ID.',
-      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. You can turn this off in Settings. Where consent is required, and in Türkiye, it stays off until you agree.',
+      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. Where consent is required it stays off until you agree, and in Türkiye it is off.',
       'The App Store or Google Play takes payment for optional purchases. RevenueCat keeps the purchase record so we can deliver and restore what you buy.',
     ],
-    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support']],
+    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['licenses.html', 'Licenses']],
     extra: [
       { file: 'support.html', kind: 'Support', fragment: 'night-train-support.html', updated: 'December 29, 2026' },
+      { file: 'licenses.html', kind: 'Licenses', fragment: 'night-train-licenses.html', updated: 'December 30, 2026' },
     ],
   },
 

@@ -119,14 +119,15 @@ export const apps = {
   },
 
   'night-train': {
-    // Hand-written: a Unity game on iOS and Android with Google AdMob, Firebase and Google's consent tool.
+    // Hand-written: a Unity game on iOS and Android with Google AdMob, Firebase, Google's consent tool and RevenueCat.
     // Keep in step with the game: Sdk/*.cs, Core/Telemetry.cs and the in-game "Privacy" window.
     fragments: { privacy: 'night-train-privacy.html', terms: 'night-train-terms.html' },
     updated: { privacy: 'December 29, 2026', terms: 'December 29, 2026' },
     summary: [
-      'No account. Your save and the player name you type stay on your device.',
+      'No account. Your save and the player name you type stay on your device and, from level 5 on iPhone and iPad, in your own iCloud.',
       'The game shows ads from Google AdMob, which can use your advertising ID.',
-      'Google Firebase receives game steps and crash reports. You can turn this off in Settings. Where consent is required, and in Türkiye, it stays off until you agree.',
+      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. You can turn this off in Settings. Where consent is required, and in Türkiye, it stays off until you agree.',
+      'The App Store or Google Play takes payment for optional purchases. RevenueCat keeps the purchase record so we can deliver and restore what you buy.',
     ],
     tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['privacy-tr.html', 'Türkçe']],
     extra: [
@@ -134,9 +135,10 @@ export const apps = {
       {
         file: 'privacy-tr.html', kind: 'Gizlilik Politikası', lang: 'tr', name: 'Gece Treni', tagline: 'Tren işletme oyunu', otherLabel: 'Privacy Policy (English)', fragment: 'night-train-privacy-tr.html', updated: '29 Aralık 2026',
         summary: [
-          'Hesap yok. Oyun kaydın ve yazdığın oyuncu adı telefonunda kalır.',
+          'Hesap yok. Oyun kaydın ve yazdığın oyuncu adı cihazında, iPhone ve iPad\'de 5. seviyeden sonra kendi iCloud\'unda da kalır.',
           'Oyun, Google AdMob reklamları gösterir; AdMob reklam kimliğini kullanabilir.',
-          "Oyun adımları ve hata raporları Google Firebase'e gider; Ayarlar'dan kapatabilirsin. Türkiye'de ve iznin gereken ülkelerde sen açana kadar kapalıdır.",
+          "Oyunda yaptıkların, örneğin dokunuşların ve ilerlemen, ve hata raporları Google Firebase'e gider; Ayarlar'dan kapatabilirsin. Türkiye'de ve iznin gereken ülkelerde sen açana kadar kapalıdır.",
+          "İsteğe bağlı satın almaların ödemesini App Store ya da Google Play alır. Aldıklarını teslim edip geri yükleyebilmek için satın alma kaydını RevenueCat tutar.",
         ],
       },
     ],

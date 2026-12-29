@@ -126,7 +126,7 @@ export const apps = {
     summary: [
       'No account. Your save and the player name you type stay on your device and, from level 5 on iPhone and iPad, in your own iCloud.',
       'The game shows ads from Google AdMob, which can use your advertising ID.',
-      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. Where consent is required it stays off until you agree, and in Türkiye it is off.',
+      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. Where consent is required it stays off until you agree.',
       'The App Store or Google Play takes payment for optional purchases. RevenueCat keeps the purchase record so we can deliver and restore what you buy.',
     ],
     tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['licenses.html', 'Licenses']],

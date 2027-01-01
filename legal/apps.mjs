@@ -136,6 +136,24 @@ export const apps = {
     ],
   },
 
+  'vetville': {
+    // Hand-written from the Night Train documents: same engine and providers, but no iCloud copy and no Game Center.
+    // Keep in step with the game: Sdk/*.cs, Core/Telemetry.cs and the in-game "Privacy" window.
+    fragments: { privacy: 'vetville-privacy.html', terms: 'vetville-terms.html' },
+    updated: { privacy: 'January 1, 2027', terms: 'January 1, 2027' },
+    summary: [
+      'No account. Your save and the player name you type stay on your device.',
+      'The game shows ads from Google AdMob, which can use your advertising ID.',
+      'Google Firebase receives what you do in the game, such as taps and progress, and crash reports. You can turn this off in Settings; where consent is required it stays off until you agree.',
+      'The App Store or Google Play takes payment for optional purchases. RevenueCat keeps the purchase record so we can deliver and restore what you buy.',
+    ],
+    tabs: [['privacy.html', 'Privacy'], ['terms.html', 'Terms'], ['support.html', 'Support'], ['licenses.html', 'Licenses']],
+    extra: [
+      { file: 'support.html', kind: 'Support', fragment: 'vetville-support.html', updated: 'January 1, 2027' },
+      { file: 'licenses.html', kind: 'Licenses', fragment: 'vetville-licenses.html', updated: 'January 1, 2027' },
+    ],
+  },
+
 };
 
 // Generic policies kept at the old URLs (app-privacy.html / app-terms.html) so links that
@@ -144,7 +162,7 @@ export const generic = {
   title: 'KarakusApp',
   exception: {
     title: 'Apps that show ads',
-    body: 'Night Train and the free version of Area Measure show ads from Google AdMob, so the “no advertising” statements on this page do not apply to them. Read their own policies instead: <a href="night-train/privacy.html">Night Train</a>, <a href="area-measure/privacy.html">Area Measure</a>.',
+    body: 'Night Train, Vetville and the free version of Area Measure show ads from Google AdMob, so the “no advertising” statements on this page do not apply to them. Read their own policies instead: <a href="night-train/privacy.html">Night Train</a>, <a href="vetville/privacy.html">Vetville</a>, <a href="area-measure/privacy.html">Area Measure</a>.',
   },
   summary: [
     'We collect only what an app needs to work.',

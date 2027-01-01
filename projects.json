@@ -125,6 +125,30 @@
         "Unity",
         "C#"
       ]
+    },
+    {
+      "id": "vetville",
+      "title": "Vetville",
+      "tagline": "Animal Hospital Game",
+      "description": "Heal cute pets, hire your crew and grow a little clinic into an animal hospital.",
+      "accent": "#2BB5A0",
+      "emoji": "🐶",
+      "category": "Games",
+      "platform": "iOS & Android",
+      "filters": [
+        "fun"
+      ],
+      "image": "images/vetville.png",
+      "legal": {
+        "termsUrl": "vetville/terms.html",
+        "privacyUrl": "vetville/privacy.html",
+        "supportUrl": "vetville/support.html"
+      },
+      "featured": false,
+      "tech": [
+        "Unity",
+        "C#"
+      ]
     }
   ]
 }
